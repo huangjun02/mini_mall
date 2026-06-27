@@ -22,6 +22,8 @@ export default function AdminUsersPage() {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
+  const [showForm, setShowForm] = useState(false);
+  const [editing, setEditing] = useState<UserItem | null>(null);
 
   const fetchData = useCallback(async () => {
     setLoading(true);
@@ -37,19 +39,31 @@ export default function AdminUsersPage() {
     fetchData();
   }, [fetchData]);
 
-  const handleRoleToggle = async (id: string, currentRole: string) => {
-    const newRole = currentRole === 'ADMIN' ? 'USER' : 'ADMIN';
-    await fetch(`/api/admin/users/${id}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ role: newRole }),
-    });
+  const handleDelete = async (id: string) => {
+    if (!confirm('确认删除该用户？此操作不可撤销。')) return;
+    const res = await fetch(`/api/admin/users/${id}`, { method: 'DELETE' });
+    if (!res.ok) {
+      const json = await res.json();
+      alert(json.error || '删除失败');
+      return;
+    }
     fetchData();
   };
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">用户管理</h1>
+      <div className="flex items-center justify-between mb-6">
+        <h1 className="text-2xl font-bold text-gray-900">用户管理</h1>
+        <button
+          onClick={() => {
+            setEditing(null);
+            setShowForm(true);
+          }}
+          className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700"
+        >
+          新增用户
+        </button>
+      </div>
 
       {/* 搜索 */}
       <div className="mb-4">
@@ -93,8 +107,7 @@ export default function AdminUsersPage() {
                 <td className="p-3 font-medium text-gray-900">{user.name}</td>
                 <td className="p-3 text-gray-600">{user.email}</td>
                 <td className="p-3 text-center">
-                  <button
-                    onClick={() => handleRoleToggle(user.id, user.role)}
+                  <span
                     className={`text-xs px-2 py-1 rounded-full font-medium ${
                       user.role === 'ADMIN'
                         ? 'bg-purple-100 text-purple-800'
@@ -102,7 +115,7 @@ export default function AdminUsersPage() {
                     }`}
                   >
                     {user.role === 'ADMIN' ? '管理员' : '用户'}
-                  </button>
+                  </span>
                 </td>
                 <td className="p-3 text-center">
                   {user.vipLevel > 0 ? (
@@ -122,15 +135,22 @@ export default function AdminUsersPage() {
                 <td className="p-3 text-gray-600">
                   {new Date(user.createdAt).toLocaleDateString('zh-CN')}
                 </td>
-                <td className="p-3 text-right">
-                  {user.role !== 'ADMIN' && (
-                    <button
-                      onClick={() => handleRoleToggle(user.id, user.role)}
-                      className="text-blue-600 hover:text-blue-800 text-sm"
-                    >
-                      提升为管理员
-                    </button>
-                  )}
+                <td className="p-3 text-right space-x-2">
+                  <button
+                    onClick={() => {
+                      setEditing(user);
+                      setShowForm(true);
+                    }}
+                    className="text-blue-600 hover:text-blue-800 text-sm"
+                  >
+                    编辑
+                  </button>
+                  <button
+                    onClick={() => handleDelete(user.id)}
+                    className="text-red-600 hover:text-red-800 text-sm"
+                  >
+                    删除
+                  </button>
                 </td>
               </tr>
             ))}
@@ -160,6 +180,166 @@ export default function AdminUsersPage() {
       {loading && (
         <div className="text-center py-4 text-sm text-gray-500">加载中...</div>
       )}
+
+      {/* 表单弹窗 */}
+      {showForm && (
+        <UserForm
+          initialData={editing}
+          onSaved={() => {
+            setShowForm(false);
+            setEditing(null);
+            fetchData();
+          }}
+          onCancel={() => {
+            setShowForm(false);
+            setEditing(null);
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+/* ============ 用户表单弹窗 ============ */
+
+function UserForm({
+  initialData,
+  onSaved,
+  onCancel,
+}: {
+  initialData: UserItem | null;
+  onSaved: () => void;
+  onCancel: () => void;
+}) {
+  const [form, setForm] = useState({
+    name: initialData?.name || '',
+    email: initialData?.email || '',
+    password: '',
+    role: initialData?.role || 'USER',
+  });
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setSaving(true);
+
+    const url = initialData
+      ? `/api/admin/users/${initialData.id}`
+      : '/api/admin/users';
+    const method = initialData ? 'PUT' : 'POST';
+
+    const body: Record<string, unknown> = {
+      name: form.name,
+      email: form.email,
+      role: form.role,
+    };
+    // 仅在有输入密码时传递
+    if (form.password) body.password = form.password;
+
+    const res = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+
+    const data = await res.json();
+    setSaving(false);
+
+    if (!res.ok) {
+      setError(data.error || '保存失败');
+      return;
+    }
+    onSaved();
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+      <div className="bg-white rounded-lg p-6 w-full max-w-md shadow-xl">
+        <h2 className="text-lg font-semibold mb-4">
+          {initialData ? '编辑用户' : '新增用户'}
+        </h2>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {error && (
+            <div className="bg-red-50 text-red-600 text-sm px-4 py-2 rounded">
+              {error}
+            </div>
+          )}
+
+          <div>
+            <label className="block text-sm font-medium text-gray-800 mb-1">
+              姓名
+            </label>
+            <input
+              type="text"
+              value={form.name}
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
+              required
+              className="w-full border border-gray-400 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-800 mb-1">
+              邮箱
+            </label>
+            <input
+              type="email"
+              value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              required
+              className="w-full border border-gray-400 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-800 mb-1">
+              密码{initialData ? '（留空则不修改）' : ''}
+            </label>
+            <input
+              type="text"
+              value={form.password}
+              onChange={(e) => setForm({ ...form, password: e.target.value })}
+              required={!initialData}
+              minLength={6}
+              placeholder={initialData ? '留空则不修改密码' : '至少6个字符'}
+              className="w-full border border-gray-400 rounded-lg px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-800 mb-1">
+              角色
+            </label>
+            <select
+              value={form.role}
+              onChange={(e) => setForm({ ...form, role: e.target.value })}
+              className="w-full border border-gray-400 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              <option value="USER">普通用户</option>
+              <option value="ADMIN">管理员</option>
+            </select>
+          </div>
+
+          <div className="flex gap-3 justify-end pt-2">
+            <button
+              type="button"
+              onClick={onCancel}
+              className="px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-700 hover:bg-gray-50"
+            >
+              取消
+            </button>
+            <button
+              type="submit"
+              disabled={saving}
+              className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50"
+            >
+              {saving ? '保存中...' : '保存'}
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }
