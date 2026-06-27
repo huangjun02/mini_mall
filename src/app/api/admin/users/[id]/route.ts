@@ -77,6 +77,18 @@ export async function PUT(
     updateData.passwordHash = await hashPassword(parsed.data.password);
     delete updateData.password;
   }
+  delete updateData.email; // 邮箱单独处理（需查重）
+
+  // 如果要修改邮箱，检查是否已存在
+  if (parsed.data.email) {
+    const duplicate = await prisma.user.findFirst({
+      where: { email: parsed.data.email, id: { not: id } },
+    });
+    if (duplicate) {
+      return NextResponse.json({ error: '该邮箱已被其他用户使用' }, { status: 409 });
+    }
+    updateData.email = parsed.data.email;
+  }
 
   const user = await prisma.user.update({
     where: { id },
@@ -109,15 +121,18 @@ export async function DELETE(
   const { id } = await params;
 
   // 检查用户是否有未完成的订单
-  const pendingOrders = await prisma.order.count({
-    where: { userId: id, status: { in: ['PENDING', 'PAID', 'SHIPPED'] } },
+  const orderCount = await prisma.order.count({
+    where: { userId: id },
   });
-  if (pendingOrders > 0) {
+  if (orderCount > 0) {
     return NextResponse.json(
-      { error: `该用户有 ${pendingOrders} 个未完成的订单，无法删除` },
+      { error: `该用户有 ${orderCount} 个订单记录，无法删除` },
       { status: 400 }
     );
   }
+
+  // 清除购物车
+  await prisma.cartItem.deleteMany({ where: { userId: id } });
 
   await prisma.user.delete({ where: { id } });
   return NextResponse.json({ success: true });

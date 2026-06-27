@@ -298,7 +298,7 @@ function UserForm({
               密码{initialData ? '（留空则不修改）' : ''}
             </label>
             <input
-              type="text"
+              type="password"
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
               required={!initialData}
