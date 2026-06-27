@@ -15,5 +15,18 @@
       "Bash(rmdir *)"
     ]
   },
-  "autoCompactEnabled": true
+  "autoCompactEnabled": true,
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"[文件变更] ${CLAUDE_TOOL_INPUT_FILE_PATH}\""
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -88,6 +88,16 @@ SQLite 无原生 JSON 列，images/shippingAddress 存为 TEXT，应用层用 `p
 - **Client Component**（`"use client"`）：通过 `fetch()` 调用 `/api/*` 路由
 - Prisma 客户端单例见 `src/lib/prisma.ts`
 
+## 编码规范
+
+- **TypeScript 严格模式**：`strict: true`，禁止 `any`（用 `unknown` 替代），函数参数和返回值必须显式类型
+- **UI 文案**：面向用户的所有界面文字、提示信息、错误消息使用中文
+- **注释**：JSDoc 风格的注释使用中文，说明"做什么"而非"怎么做"。代码（变量名、函数名、类名）保持英文
+- **文件命名**：kebab-case（`user-service.ts`）
+- **变量/函数**：camelCase（`getUserById`）
+- **类/组件**：PascalCase（`UserProfile`）
+- **常量**：UPPER_SNAKE_CASE（`MAX_RETRY_COUNT`）
+
 ## 重要约定
 
 - 路径别名 `@/*` 映射 `./src/*`
