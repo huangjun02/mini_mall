@@ -6,7 +6,8 @@ const prisma = new PrismaClient({ adapter });
 
 async function seed() {
   // 密码统一为 "admin123" 或 "user123"，用 bcrypt 预计算的哈希值
-  const adminHash = '$2a$12$LJ3m4ys3LkBCVxJGqOjP7uMxHnOdqPbGzFqVk7CZB3lFNy7YdN1Lq';
+  const adminHash = '$2b$12$6QQqXXdG095mAPskVC5Uh.5lhVzOKuqozXX7g//YBGex9UtVHrpsy'; // admin123
+  const userHash = '$2b$12$7n2qx4wnKKeWd2jhWc7YA.naHFUGVOM.97yj0RhytdXahmG1VDTR2';  // user123
 
   // 创建管理员
   const admin = await prisma.user.upsert({
@@ -14,7 +15,7 @@ async function seed() {
     update: {},
     create: {
       email: 'admin@minimall.com',
-      passwordHash: adminHash,
+      passwordHash: adminHash, // admin123 或 user123
       name: '管理员',
       role: 'ADMIN',
     },
@@ -26,7 +27,7 @@ async function seed() {
     update: {},
     create: {
       email: 'user@minimall.com',
-      passwordHash: adminHash,
+      passwordHash: userHash, // user123
       name: '测试用户',
       role: 'USER',
     },
@@ -38,7 +39,7 @@ async function seed() {
     update: {},
     create: {
       email: 'vip1@minimall.com',
-      passwordHash: adminHash,
+      passwordHash: userHash, // user123
       name: 'VIP1用户',
       role: 'USER',
       totalSpent: 1500,
@@ -52,7 +53,7 @@ async function seed() {
     update: {},
     create: {
       email: 'vip2@minimall.com',
-      passwordHash: adminHash,
+      passwordHash: userHash, // user123
       name: 'VIP2用户',
       role: 'USER',
       totalSpent: 6000,
