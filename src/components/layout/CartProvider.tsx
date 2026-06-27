@@ -116,16 +116,21 @@ export function CartProvider({ children }: { children: ReactNode }) {
               body: JSON.stringify({ productId: g.productId, quantity: g.quantity }),
             })
           )
-        ).then(() => {
-          localStorage.removeItem(GUEST_CART_KEY);
-          // 重新加载合并后的购物车
-          fetch('/api/cart')
-            .then((res) => res.json())
-            .then((data) => {
-              if (data.items) setItems(data.items);
-              setMerged(true);
-            });
-        });
+        )
+          .then(() => {
+            localStorage.removeItem(GUEST_CART_KEY);
+            // 重新加载合并后的购物车
+            return fetch('/api/cart');
+          })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.items) setItems(data.items);
+            setMerged(true);
+          })
+          .catch(() => {
+            // 合并失败时保留 localStorage，下次登录重试
+            setMerged(true);
+          });
       } catch {
         setMerged(true);
       }
@@ -203,7 +208,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const updateQuantity = useCallback(
     async (itemId: string, quantity: number) => {
       if (quantity <= 0) {
-        removeItem(itemId);
+        // 直接内联删除逻辑，避免闭包陈旧问题
+        if (user) {
+          await fetch(`/api/cart/${itemId}`, { method: 'DELETE' });
+        }
+        setItems((prev) => {
+          const next = prev.filter((i) => i.id !== itemId);
+          persistGuest(next);
+          return next;
+        });
         return;
       }
       if (user) {
@@ -212,18 +225,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ quantity }),
         });
-        setItems((prev) =>
-          prev.map((i) => (i.id === itemId ? { ...i, quantity } : i))
-        );
-      } else {
-        setItems((prev) => {
-          const next = prev.map((i) =>
-            i.id === itemId ? { ...i, quantity } : i
-          );
-          persistGuest(next);
-          return next;
-        });
       }
+      setItems((prev) => {
+        const next = prev.map((i) =>
+          i.id === itemId ? { ...i, quantity: Math.min(quantity, i.product.stock) } : i
+        );
+        persistGuest(next);
+        return next;
+      });
     },
     [user, persistGuest]
   );
