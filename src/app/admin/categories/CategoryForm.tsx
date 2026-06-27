@@ -59,7 +59,7 @@ export function CategoryForm({
               required
               maxLength={50}
               placeholder="例如：电子产品"
-              className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-400 rounded-lg px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 
@@ -74,9 +74,9 @@ export function CategoryForm({
               onChange={(e) => setForm({ ...form, slug: e.target.value })}
               maxLength={50}
               placeholder="留空则从名称自动生成"
-              className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-400 rounded-lg px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
-            <p className="text-xs text-gray-400 mt-1">
+            <p className="text-xs text-gray-500 mt-1">
               留空将自动从名称生成。只允许小写字母、数字和连字符。
             </p>
           </div>
@@ -110,7 +110,7 @@ export function CategoryForm({
                 setForm({ ...form, imageUrl: e.target.value })
               }
               placeholder="https://example.com/image.jpg"
-              className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-400 rounded-lg px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 

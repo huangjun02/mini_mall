@@ -55,7 +55,7 @@ export default function OrderDetailPage() {
   if (!order) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-16 text-center">
-        <p className="text-gray-400 text-lg">订单未找到</p>
+        <p className="text-gray-500 text-lg">订单未找到</p>
       </div>
     );
   }
@@ -79,10 +79,10 @@ export default function OrderDetailPage() {
             <span className="text-sm text-gray-500">订单状态</span>
             <OrderStatusBadge status={order.status} />
           </div>
-          <div className="text-xs text-gray-400">
+          <div className="text-xs text-gray-500">
             订单号：{order.id}
           </div>
-          <div className="text-xs text-gray-400 mt-1">
+          <div className="text-xs text-gray-500 mt-1">
             下单时间：{new Date(order.createdAt).toLocaleString('zh-CN')}
           </div>
 
@@ -126,7 +126,7 @@ export default function OrderDetailPage() {
           <div className="space-y-1 text-sm">
             {order.discount > 0 && (
               <>
-                <div className="flex justify-between text-gray-400 line-through">
+                <div className="flex justify-between text-gray-500 line-through">
                   <span>原价</span>
                   <span>{formatCurrency(order.originalAmount)}</span>
                 </div>

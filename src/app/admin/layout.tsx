@@ -27,13 +27,13 @@ export default async function AdminLayout({
   return (
     <div className="flex min-h-[calc(100vh-3.5rem)]">
       {/* 侧边栏 */}
-      <aside className="w-56 bg-gray-50 border-r border-gray-200 flex-shrink-0">
+      <aside className="w-56 bg-gray-100 border-r border-gray-300 flex-shrink-0">
         <nav className="p-4 space-y-1">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-700 hover:bg-gray-200 transition-colors"
+              className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-800 hover:bg-gray-200 transition-colors"
             >
               <span>{item.icon}</span>
               {item.label}

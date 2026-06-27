@@ -21,7 +21,7 @@ export default function CartPage() {
         </div>
       ) : items.length === 0 ? (
         <div className="text-center py-16">
-          <p className="text-gray-400 text-lg mb-4">购物车是空的</p>
+          <p className="text-gray-500 text-lg mb-4">购物车是空的</p>
           <Link
             href="/"
             className="text-blue-600 hover:text-blue-800 text-sm font-medium"

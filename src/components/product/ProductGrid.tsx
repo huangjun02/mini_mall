@@ -17,8 +17,8 @@ export function ProductGrid({
   if (products.length === 0) {
     return (
       <div className="text-center py-16">
-        <p className="text-gray-400 text-lg">暂无商品</p>
-        <p className="text-gray-400 text-sm mt-2">换个搜索词试试</p>
+        <p className="text-gray-500 text-lg">暂无商品</p>
+        <p className="text-gray-500 text-sm mt-2">换个搜索词试试</p>
       </div>
     );
   }

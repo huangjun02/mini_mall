@@ -82,35 +82,35 @@ export default function AdminProductsPage() {
             setSearch(e.target.value);
             setPage(1);
           }}
-          className="border border-gray-300 rounded px-3 py-2 text-sm w-64"
+          className="border border-gray-400 rounded-lg px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 w-64"
         />
       </div>
 
       {/* 表格 */}
       <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
         <table className="w-full text-sm">
-          <thead className="bg-gray-50 border-b">
+          <thead className="bg-gray-100 border-b">
             <tr>
-              <th className="text-left p-3 font-medium text-gray-600">名称</th>
-              <th className="text-right p-3 font-medium text-gray-600">价格</th>
-              <th className="text-right p-3 font-medium text-gray-600">库存</th>
-              <th className="text-center p-3 font-medium text-gray-600">状态</th>
-              <th className="text-right p-3 font-medium text-gray-600">操作</th>
+              <th className="text-left p-3 font-semibold text-gray-900">名称</th>
+              <th className="text-right p-3 font-semibold text-gray-900">价格</th>
+              <th className="text-right p-3 font-semibold text-gray-900">库存</th>
+              <th className="text-center p-3 font-semibold text-gray-900">状态</th>
+              <th className="text-right p-3 font-semibold text-gray-900">操作</th>
             </tr>
           </thead>
           <tbody>
             {data.items.map((item) => (
-              <tr key={item.id} className="border-b hover:bg-gray-50">
-                <td className="p-3">{item.name}</td>
-                <td className="p-3 text-right">¥{item.price}</td>
-                <td className="p-3 text-right">{item.stock}</td>
+              <tr key={item.id} className="border-b hover:bg-blue-50">
+                <td className="p-3 font-medium text-gray-900">{item.name}</td>
+                <td className="p-3 text-right text-gray-900">¥{item.price}</td>
+                <td className="p-3 text-right text-gray-900">{item.stock}</td>
                 <td className="p-3 text-center">
                   <button
                     onClick={() => handleToggleActive(item.id, item.isActive)}
-                    className={`text-xs px-2 py-0.5 rounded-full ${
+                    className={`text-xs px-2 py-1 rounded-full font-medium ${
                       item.isActive
-                        ? 'bg-green-50 text-green-700'
-                        : 'bg-gray-50 text-gray-400'
+                        ? 'bg-green-200 text-green-900'
+                        : 'bg-red-100 text-red-700'
                     }`}
                   >
                     {item.isActive ? '上架' : '下架'}
@@ -159,7 +159,7 @@ export default function AdminProductsPage() {
       )}
 
       {loading && (
-        <div className="text-center py-4 text-sm text-gray-400">加载中...</div>
+        <div className="text-center py-4 text-sm text-gray-500">加载中...</div>
       )}
 
       {showForm && (
@@ -253,7 +253,7 @@ function ProductForm({
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               required
-              className="w-full border rounded px-3 py-2 text-sm"
+              className="w-full border border-gray-400 rounded-lg px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
           <div className="grid grid-cols-2 gap-4">
@@ -267,7 +267,7 @@ function ProductForm({
                   setForm({ ...form, price: Number(e.target.value) })
                 }
                 required
-                className="w-full border rounded px-3 py-2 text-sm"
+                className="w-full border border-gray-400 rounded-lg px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
             <div>
@@ -279,7 +279,7 @@ function ProductForm({
                   setForm({ ...form, stock: Number(e.target.value) })
                 }
                 required
-                className="w-full border rounded px-3 py-2 text-sm"
+                className="w-full border border-gray-400 rounded-lg px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
           </div>
@@ -290,7 +290,7 @@ function ProductForm({
               onChange={(e) =>
                 setForm({ ...form, categoryId: e.target.value })
               }
-              className="w-full border rounded px-3 py-2 text-sm"
+              className="w-full border border-gray-400 rounded-lg px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="">无分类</option>
               {categories.map((c: any) => (
@@ -309,7 +309,7 @@ function ProductForm({
               value={form.images}
               onChange={(e) => setForm({ ...form, images: e.target.value })}
               placeholder='["https://example.com/1.jpg"]'
-              className="w-full border rounded px-3 py-2 text-sm"
+              className="w-full border border-gray-400 rounded-lg px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
           <div>

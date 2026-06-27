@@ -90,7 +90,7 @@ export function CategoryTable({
             setSearch(e.target.value);
             setPage(1);
           }}
-          className="border border-gray-300 rounded px-3 py-2 w-64 text-sm"
+          className="border border-gray-400 rounded-lg px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 w-64"
         />
         <button
           onClick={() => {
@@ -107,20 +107,20 @@ export function CategoryTable({
       <div className="bg-white rounded shadow-sm border border-gray-200">
         <table className="w-full">
           <thead>
-            <tr className="border-b bg-gray-50">
-              <th className="text-left p-3 text-sm font-medium text-gray-600">
+            <tr className="border-b bg-gray-100">
+              <th className="text-left p-3 text-sm font-semibold text-gray-900">
                 分类名称
               </th>
-              <th className="text-left p-3 text-sm font-medium text-gray-600">
+              <th className="text-left p-3 text-sm font-semibold text-gray-900">
                 Slug
               </th>
-              <th className="text-center p-3 text-sm font-medium text-gray-600">
+              <th className="text-center p-3 text-sm font-semibold text-gray-900">
                 商品数量
               </th>
-              <th className="text-left p-3 text-sm font-medium text-gray-600">
+              <th className="text-left p-3 text-sm font-semibold text-gray-900">
                 创建时间
               </th>
-              <th className="text-right p-3 text-sm font-medium text-gray-600">
+              <th className="text-right p-3 text-sm font-semibold text-gray-900">
                 操作
               </th>
             </tr>
@@ -130,20 +130,20 @@ export function CategoryTable({
               <tr>
                 <td
                   colSpan={5}
-                  className="text-center py-8 text-gray-400 text-sm"
+                  className="text-center py-8 text-gray-500 text-sm"
                 >
                   暂无数据
                 </td>
               </tr>
             )}
             {data.items.map((item) => (
-              <tr key={item.id} className="border-b hover:bg-gray-50">
-                <td className="p-3 text-sm">{item.name}</td>
-                <td className="p-3 text-sm text-gray-500">{item.slug}</td>
-                <td className="p-3 text-sm text-center">
+              <tr key={item.id} className="border-b hover:bg-blue-50">
+                <td className="p-3 text-sm font-medium text-gray-900">{item.name}</td>
+                <td className="p-3 text-sm text-gray-600">{item.slug}</td>
+                <td className="p-3 text-sm text-center text-gray-900">
                   {item._count?.products ?? 0}
                 </td>
-                <td className="p-3 text-sm text-gray-500">
+                <td className="p-3 text-sm text-gray-600">
                   {new Date(item.createdAt).toLocaleDateString('zh-CN')}
                 </td>
                 <td className="p-3 text-sm text-right">
@@ -201,7 +201,7 @@ export function CategoryTable({
       )}
 
       {loading && (
-        <div className="text-center py-4 text-sm text-gray-400">加载中...</div>
+        <div className="text-center py-4 text-sm text-gray-500">加载中...</div>
       )}
     </div>
   );

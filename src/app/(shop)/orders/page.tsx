@@ -31,7 +31,7 @@ export default function OrdersPage() {
         </div>
       ) : orders.length === 0 ? (
         <div className="text-center py-16">
-          <p className="text-gray-400 text-lg mb-4">暂无订单</p>
+          <p className="text-gray-500 text-lg mb-4">暂无订单</p>
           <Link href="/" className="text-blue-600 text-sm">
             去逛逛
           </Link>
@@ -45,7 +45,7 @@ export default function OrdersPage() {
               className="block bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm transition-shadow"
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs text-gray-400">
+                <span className="text-xs text-gray-500">
                   {new Date(order.createdAt).toLocaleString('zh-CN')}
                 </span>
                 <OrderStatusBadge status={order.status} />

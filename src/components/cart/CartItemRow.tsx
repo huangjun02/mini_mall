@@ -73,7 +73,7 @@ export function CartItemRow({ item, onUpdateQuantity, onRemove }: Props) {
         </span>
         <button
           onClick={() => onRemove(item.id)}
-          className="text-xs text-gray-400 hover:text-red-600 transition-colors"
+          className="text-xs text-gray-500 hover:text-red-600 transition-colors"
         >
           删除
         </button>

@@ -35,7 +35,7 @@ export default function RootLayout({
           <CartProvider>
             <Header />
             <main className="flex-1">{children}</main>
-            <footer className="text-center text-sm text-gray-400 py-6 border-t">
+            <footer className="text-center text-sm text-gray-500 py-6 border-t">
               &copy; {new Date().getFullYear()} Mini Mall
             </footer>
           </CartProvider>

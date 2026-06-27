@@ -52,24 +52,24 @@ export default function AdminOrdersPage() {
 
       <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
         <table className="w-full text-sm">
-          <thead className="bg-gray-50 border-b">
+          <thead className="bg-gray-100 border-b">
             <tr>
-              <th className="text-left p-3 font-medium text-gray-600">订单 ID</th>
-              <th className="text-left p-3 font-medium text-gray-600">用户</th>
-              <th className="text-right p-3 font-medium text-gray-600">金额</th>
-              <th className="text-center p-3 font-medium text-gray-600">状态</th>
-              <th className="text-left p-3 font-medium text-gray-600">时间</th>
-              <th className="text-right p-3 font-medium text-gray-600">操作</th>
+              <th className="text-left p-3 font-semibold text-gray-900">订单 ID</th>
+              <th className="text-left p-3 font-semibold text-gray-900">用户</th>
+              <th className="text-right p-3 font-semibold text-gray-900">金额</th>
+              <th className="text-center p-3 font-semibold text-gray-900">状态</th>
+              <th className="text-left p-3 font-semibold text-gray-900">时间</th>
+              <th className="text-right p-3 font-semibold text-gray-900">操作</th>
             </tr>
           </thead>
           <tbody>
             {data.orders.map((order) => (
-              <tr key={order.id} className="border-b hover:bg-gray-50">
-                <td className="p-3 font-mono text-xs text-gray-500">
+              <tr key={order.id} className="border-b hover:bg-blue-50">
+                <td className="p-3 font-mono text-xs text-gray-700">
                   {order.id.slice(-8)}
                 </td>
-                <td className="p-3">{order.user?.name || '-'}</td>
-                <td className="p-3 text-right">
+                <td className="p-3 font-medium text-gray-900">{order.user?.name || '-'}</td>
+                <td className="p-3 text-right text-gray-900 font-medium">
                   ¥{order.totalAmount}
                   {order.discount > 0 && (
                     <span className="text-xs text-amber-600 ml-1">
@@ -83,16 +83,16 @@ export default function AdminOrdersPage() {
                     onChange={(e) =>
                       handleStatusChange(order.id, e.target.value)
                     }
-                    className={`text-xs px-2 py-0.5 rounded border text-center ${
+                    className={`text-xs px-2 py-1 rounded border text-center font-medium ${
                       order.status === 'PENDING'
-                        ? 'border-yellow-300 bg-yellow-50'
+                        ? 'border-yellow-400 bg-yellow-100 text-yellow-800'
                         : order.status === 'PAID'
-                          ? 'border-blue-300 bg-blue-50'
+                          ? 'border-blue-400 bg-blue-100 text-blue-800'
                           : order.status === 'SHIPPED'
-                            ? 'border-purple-300 bg-purple-50'
+                            ? 'border-purple-400 bg-purple-100 text-purple-800'
                             : order.status === 'DELIVERED'
-                              ? 'border-green-300 bg-green-50'
-                              : 'border-gray-300 bg-gray-50'
+                              ? 'border-green-400 bg-green-100 text-green-800'
+                              : 'border-gray-400 bg-gray-200 text-gray-800'
                     }`}
                   >
                     <option value="PENDING">待支付</option>
@@ -102,7 +102,7 @@ export default function AdminOrdersPage() {
                     <option value="CANCELLED">已取消</option>
                   </select>
                 </td>
-                <td className="p-3 text-gray-400">
+                <td className="p-3 text-gray-600">
                   {new Date(order.createdAt).toLocaleDateString('zh-CN')}
                 </td>
                 <td className="p-3 text-right">
@@ -138,7 +138,7 @@ export default function AdminOrdersPage() {
       )}
 
       {loading && (
-        <div className="text-center py-4 text-sm text-gray-400">加载中...</div>
+        <div className="text-center py-4 text-sm text-gray-500">加载中...</div>
       )}
     </div>
   );

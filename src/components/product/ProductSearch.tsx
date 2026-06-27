@@ -78,7 +78,7 @@ export function ProductSearch({
           defaultValue={currentSearch || ''}
           onChange={(e) => handleSearchChange(e.target.value)}
           placeholder="搜索商品..."
-          className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          className="w-full pl-10 pr-4 py-3 border border-gray-400 rounded-lg text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
         />
       </div>
 
