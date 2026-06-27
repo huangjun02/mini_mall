@@ -2,10 +2,12 @@
 
 import Link from 'next/link';
 import { useAuth } from './AuthProvider';
+import { useCart } from './CartProvider';
 
 /** 顶部导航栏——Client Component */
 export function Header() {
   const { user, loading, logout } = useAuth();
+  const { totalCount } = useCart();
 
   /** VIP 等级标签 */
   const vipBadge =
@@ -25,6 +27,17 @@ export function Header() {
         <nav className="flex items-center gap-4 text-sm">
           <Link href="/" className="text-gray-600 hover:text-gray-900">
             首页
+          </Link>
+          <Link
+            href="/cart"
+            className="text-gray-600 hover:text-gray-900 relative"
+          >
+            购物车
+            {totalCount > 0 && (
+              <span className="absolute -top-2 -right-4 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+                {totalCount > 99 ? '99+' : totalCount}
+              </span>
+            )}
           </Link>
 
           {loading ? (

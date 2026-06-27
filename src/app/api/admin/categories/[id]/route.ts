@@ -35,19 +35,25 @@ export async function PUT(
 
   const { id } = await params;
   const body = await request.json();
-  const parsed = categorySchema.partial().parse(body);
+  const parsed = categorySchema.partial().safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: '输入数据无效', details: parsed.error.flatten() },
+      { status: 400 }
+    );
+  }
 
   // 如果更新了 name 而未提供 slug，自动重新生成
   const updateData: Record<string, unknown> = {};
-  if (parsed.name !== undefined) updateData.name = parsed.name;
-  if (parsed.description !== undefined)
-    updateData.description = parsed.description || null;
-  if (parsed.imageUrl !== undefined)
-    updateData.imageUrl = parsed.imageUrl || null;
-  if (parsed.slug !== undefined) {
-    updateData.slug = parsed.slug;
-  } else if (parsed.name !== undefined) {
-    updateData.slug = slugify(parsed.name);
+  if (parsed.data.name !== undefined) updateData.name = parsed.data.name;
+  if (parsed.data.description !== undefined)
+    updateData.description = parsed.data.description || null;
+  if (parsed.data.imageUrl !== undefined)
+    updateData.imageUrl = parsed.data.imageUrl || null;
+  if (parsed.data.slug !== undefined) {
+    updateData.slug = parsed.data.slug;
+  } else if (parsed.data.name !== undefined) {
+    updateData.slug = slugify(parsed.data.name);
   }
 
   const category = await updateCategory(id, updateData);

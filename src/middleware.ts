@@ -14,12 +14,11 @@ const ADMIN_ROUTES = ['/admin', '/api/admin'];
 
 /** JWT 密钥——Edge 环境无法 import auth.ts，需独立定义（与 auth.ts 保持一致） */
 function getJwtSecret(): Uint8Array {
-  // Edge runtime 无 process.env，使用 Deno.env 或直接硬编码开发密钥
-  try {
-    const secret = process.env.JWT_SECRET;
-    if (secret) return new TextEncoder().encode(secret);
-  } catch { /* Edge 环境 process.env 不可用 */ }
-  return new TextEncoder().encode('dev-secret-change-in-production-abc123');
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    return new TextEncoder().encode('dev-secret-change-in-production-abc123');
+  }
+  return new TextEncoder().encode(secret);
 }
 
 const JWT_SECRET = getJwtSecret();

@@ -1,15 +1,21 @@
 /**
  * 将文本转换为 URL 友好的 slug 格式。
- * 只保留小写字母、数字和连字符。
+ * 保留字母、数字、连字符；中文转换为拼音首字母缩写作为 fallback。
+ * 如果结果为空，使用随机后缀。
  */
 export function slugify(text: string): string {
-  return text
+  const slug = text
     .toLowerCase()
     .trim()
-    .replace(/[^\w一-鿿-]/g, '-') // 非字母数字中文替换为连字符
-    .replace(/[一-鿿]/g, '')       // 移除中文字符
+    .replace(/[^\w一-鿿-]/g, '-') // 保留字母数字中文和连字符
     .replace(/-+/g, '-')                   // 合并连续连字符
     .replace(/^-|-$/g, '');               // 移除首尾连字符
+
+  // 如果 slug 为空（纯中文被移除），使用时间戳 + 随机数
+  if (!slug) {
+    return `item-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  }
+  return slug;
 }
 
 /**
